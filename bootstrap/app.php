@@ -15,9 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->append(LogRequest::class);
-        $middleware->append(CheckValueInHeader::class);
-        $middleware->append(UpperCaseName::class);
+        // $middleware->append(LogRequest::class);  // Comentado - tiene dd() que interfiere
+        // $middleware->append(CheckValueInHeader::class);  // Comentado temporalmente
+        // $middleware->append(UpperCaseName::class);  // Comentado temporalmente
+
+        // Registrar middleware JWT
+        $middleware->alias([
+            'jwt.auth' => \Tymon\JWTAuth\Http\Middleware\Authenticate::class,
+            'jwt.refresh' => \Tymon\JWTAuth\Http\Middleware\RefreshToken::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
